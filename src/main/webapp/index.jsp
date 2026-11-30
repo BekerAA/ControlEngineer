@@ -21,9 +21,15 @@
           Люблю находить новые возможности, создавать проекты и смотреть на вещи
           под неожиданным углом.
         </p>
-        <a class="contact" href="https://t.me/i_ap_134" target="_blank" rel="noopener noreferrer">
-          Связаться в Telegram <span aria-hidden="true">↗</span>
-        </a>
+        <div class="buttons">
+          <a class="contact" href="https://t.me/i_ap_134" target="_blank" rel="noopener noreferrer">
+            Связаться в Telegram <span aria-hidden="true">↗</span>
+          </a>
+
+          <a class="test-task" href="users">
+            Тестовое задание <span aria-hidden="true">↗</span>
+          </a>
+        </div>
       </div>
 
       <div class="portrait-wrap">

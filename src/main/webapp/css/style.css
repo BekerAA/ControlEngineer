@@ -120,3 +120,29 @@ footer {
   .interests { margin-top: 48px; }
   footer { margin-top: 48px; }
 }
+
+.buttons {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.test-task {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px 19px;
+  border-radius: 999px;
+  background: #16a34a;
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: transform .2s ease, background .2s ease;
+}
+
+.test-task:hover {
+  transform: translateY(-2px);
+  background: #15803d;
+}
