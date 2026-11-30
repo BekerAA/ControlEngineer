@@ -11,3 +11,13 @@ function openEditModal(button) {
 function closeEditModal() {
     document.getElementById('editModal').style.display = 'none';
 }
+
+const createModal = document.getElementById("createModal");
+
+function openCreateModal() {
+    createModal.style.display = "flex";
+}
+
+function closeCreateModal() {
+    createModal.style.display = "none";
+}

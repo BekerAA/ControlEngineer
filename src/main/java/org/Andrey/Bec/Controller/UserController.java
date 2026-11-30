@@ -43,4 +43,14 @@ public class UserController {
         userService.update(id, userUpdate);
         return "redirect:/users";
     }
+
+    @PostMapping(value = "/users/create")
+    public String createUser(@RequestParam String name,
+                             @RequestParam String lastname,
+                             @RequestParam String email,
+                             @RequestParam Role role) {
+        User userCreate = User.builder().name(name).lastName(lastname).email(email).role(role).build();
+        userService.save(userCreate);
+        return "redirect:/users";
+    }
 }

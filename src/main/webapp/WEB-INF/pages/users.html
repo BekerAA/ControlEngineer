@@ -19,7 +19,10 @@
             </div>
             <p>Панель управления аккаунтами</p>
         </div>
-        <button class="add-btn">+ Добавить пользователя</button>
+        <button type="button"
+                class="add-btn"
+                onclick="openCreateModal()">+ Добавить пользователя
+        </button>
     </header>
 
 
@@ -137,7 +140,65 @@
     </div>
 </div>
 
+<div id="createModal" class="modal">
 
+    <div class="modal-content">
+
+        <div class="modal-header">
+            <h2>Создание пользователя</h2>
+
+            <button type="button"
+                    class="modal-close"
+                    onclick="closeCreateModal()">
+                &times;
+            </button>
+        </div>
+
+        <form th:action="@{/users/create}" method="post">
+
+            <label for="createName">Имя</label>
+            <input type="text"
+                   name="name"
+                   id="createName"
+                   placeholder="Введите имя"
+                   required>
+
+            <label for="createLastName">Фамилия</label>
+            <input type="text"
+                   name="lastname"
+                   id="createLastName"
+                   placeholder="Введите фамилию"
+                   required>
+
+            <label for="createEmail">Email</label>
+            <input type="email"
+                   name="email"
+                   id="createEmail"
+                   placeholder="Введите email"
+                   required>
+
+            <label for="createRole">Роль</label>
+            <select name="role" id="createRole">
+                <option value="ADMIN">Администратор</option>
+                <option value="USER" selected>Пользователь</option>
+                <option value="INTERN">Стажёр</option>
+            </select>
+
+            <div class="modal-actions">
+                <button type="button"
+                        class="cancel-btn"
+                        onclick="closeCreateModal()">
+                    Отмена
+                </button>
+
+                <button type="submit" class="save-btn">
+                    Создать
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
 
 
 <script th:src="@{/js/users.js}"></script>
