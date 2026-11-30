@@ -17,23 +17,17 @@
                 <span class="user-count"
                 th:text="${userCount} + ' пользователей'"></span>
             </div>
-
             <p>Панель управления аккаунтами</p>
         </div>
-
         <button class="add-btn">+ Добавить пользователя</button>
     </header>
 
 
     <section class="panel">
-
         <div class="toolbar">
-
             <input
                     type="text"
                     placeholder="Поиск по ID пользователя...">
-
-
         </div>
 
         <div class="table-wrap">
@@ -76,7 +70,8 @@
                         </button>
 
 
-                        <form th:action = "@{users/delete/{id}(id=${user.id})}" method="post" style="display: inline">
+                        <form th:action = "@{users/delete}" method="post" style="display: inline">
+                            <input type="hidden" name="id" th:value="${user.id}">
                             <button class="delete-btn" type="submit" onclick="return confirm('Удалить этого пользователя?')">Удалить</button>
                         </form>
                     </td>
@@ -141,6 +136,10 @@
 
     </div>
 </div>
+
+
+
+
 <script th:src="@{/js/users.js}"></script>
 </body>
 </html>
