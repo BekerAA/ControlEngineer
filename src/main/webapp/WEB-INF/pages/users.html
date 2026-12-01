@@ -15,7 +15,7 @@
             <div class="title-line">
                 <h1>Пользователи</h1>
                 <span class="user-count"
-                th:text="${userCount} + ' пользователей'"></span>
+                th:text="${userCountAll} + ' пользователей'"></span>
             </div>
             <p>Панель управления аккаунтами</p>
         </div>
@@ -28,9 +28,29 @@
 
     <section class="panel">
         <div class="toolbar">
-            <input
-                    type="text"
-                    placeholder="Поиск по ID пользователя...">
+            <form class="search-form"
+                  th:action="@{/users}"
+                  method="get">
+
+                <div class="search-input-wrapper">
+                    <input
+                            type="number"
+                            name="id"
+                            min="1"
+                            step="1"
+                            placeholder="Поиск по ID пользователя..."
+                            th:value="${searchId}">
+                </div>
+
+                <button type="submit" class="search-btn">
+                    Найти
+                </button>
+
+                <a th:href="@{/users}" class="-btn">
+                    Сбросить
+                </a>
+
+            </form>
         </div>
 
         <div class="table-wrap">

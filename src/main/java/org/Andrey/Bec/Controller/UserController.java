@@ -8,6 +8,8 @@ import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+
+import java.util.ArrayList;
 import java.util.List;
 
 @Controller
@@ -20,10 +22,21 @@ public class UserController {
     }
 
     @GetMapping(value = "/users")
-    public String listUser(ModelMap model){
-        List<User> users = userService.findAll();
+    public String listUser(@RequestParam(required = false) Long id, ModelMap model){
+
+        List<User> users;
+
+        if(id != null){
+            users = new ArrayList<>();
+            users.add(userService.findById(id));
+        } else {
+            users = userService.findAll();
+        }
+
         model.addAttribute("users", users);
+        model.addAttribute("userCountAll", userService.findAll().size());
         model.addAttribute("userCount", users.size());
+        model.addAttribute("searchId", id);
         return "users";
     }
 
