@@ -1,8 +1,8 @@
-package org.Andrey.Bec.Controller;
+package org.Andrey.bec.controller;
 
-import org.Andrey.Bec.Model.NoEntity.Role;
-import org.Andrey.Bec.Model.User;
-import org.Andrey.Bec.Service.UserService;
+import org.Andrey.bec.entity.noEntity.Role;
+import org.Andrey.bec.entity.User;
+import org.Andrey.bec.service.UserService;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.ModelMap;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,16 +22,9 @@ public class UserController {
     }
 
     @GetMapping(value = "/users")
-    public String listUser(@RequestParam(required = false) Long id, ModelMap model){
+    public String findUsersByIdOrAll(@RequestParam(required = false) Long id, ModelMap model){
 
-        List<User> users;
-
-        if(id != null){
-            users = new ArrayList<>();
-            users.add(userService.findById(id));
-        } else {
-            users = userService.findAll();
-        }
+        List<User> users = userService.fidByIdOrAll(id);
 
         model.addAttribute("users", users);
         model.addAttribute("userCountAll", userService.findAll().size());

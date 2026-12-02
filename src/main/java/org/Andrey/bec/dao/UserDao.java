@@ -1,10 +1,11 @@
-package org.Andrey.Bec.Service;
+package org.Andrey.bec.dao;
 
-import org.Andrey.Bec.Model.User;
+import org.Andrey.bec.entity.User;
 
 import java.util.List;
 
-public interface UserService {
+public interface UserDao {
+
     void save(User user);
 
     void update(Long id ,User newUser);
@@ -14,4 +15,5 @@ public interface UserService {
     User findById(Long id);
 
     List<User> findAll();
+
 }

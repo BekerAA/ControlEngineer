@@ -1,4 +1,4 @@
-package org.Andrey.Bec.Config;
+package org.Andrey.bec.config;
 
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
@@ -15,7 +15,7 @@ import org.thymeleaf.spring5.view.ThymeleafViewResolver;
 
 @Configuration
 @EnableWebMvc
-@ComponentScan("org.Andrey.Bec.Controller")
+@ComponentScan("org.Andrey.bec.controller")
 public class WebConfig implements WebMvcConfigurer {
 
     private final ApplicationContext applicationContext;

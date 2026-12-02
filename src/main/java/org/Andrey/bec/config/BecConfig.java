@@ -1,4 +1,4 @@
-package org.Andrey.Bec.Config;
+package org.Andrey.bec.config;
 
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,7 +21,7 @@ import java.util.Properties;
 @Configuration
 @EnableTransactionManagement
 @PropertySource("classpath:application.properties")
-@ComponentScan(value =  "org.Andrey.Bec")
+@ComponentScan(value = "org.Andrey.bec")
 public class BecConfig {
 
     @Autowired
@@ -42,7 +42,7 @@ public class BecConfig {
     public LocalContainerEntityManagerFactoryBean entityManagerFactoryBean(){
         LocalContainerEntityManagerFactoryBean emf = new LocalContainerEntityManagerFactoryBean();
         emf.setDataSource(getDataSourse());
-        emf.setPackagesToScan("org.Andrey.Bec.Model");
+        emf.setPackagesToScan("org.Andrey.bec.entity");
 
         Properties properties = new Properties();
         properties.setProperty("hibernate.hbm2ddl.auto", "update");

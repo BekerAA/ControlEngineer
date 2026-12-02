@@ -1,9 +1,7 @@
-import org.Andrey.Bec.Config.BecConfig;
-import org.Andrey.Bec.Dao.UserDao;
-import org.Andrey.Bec.Dao.UserDaoImpl;
-import org.Andrey.Bec.Model.NoEntity.Role;
-import org.Andrey.Bec.Model.User;
-import org.Andrey.Bec.Service.UserService;
+import org.Andrey.bec.config.BecConfig;
+import org.Andrey.bec.entity.noEntity.Role;
+import org.Andrey.bec.entity.User;
+import org.Andrey.bec.service.UserService;
 import org.junit.jupiter.api.Test;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.AnnotationConfigApplicationContext;

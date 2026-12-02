@@ -1,6 +1,6 @@
-package org.Andrey.Bec.Dao;
+package org.Andrey.bec.dao;
 
-import org.Andrey.Bec.Model.User;
+import org.Andrey.bec.entity.User;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -9,7 +9,6 @@ import javax.persistence.PersistenceContext;
 import java.util.List;
 
 @Repository
-@Transactional
 public class UserDaoImpl implements UserDao{
 
     @PersistenceContext

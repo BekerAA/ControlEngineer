@@ -1,14 +1,16 @@
-package org.Andrey.Bec.Service;
+package org.Andrey.bec.service;
 
-import org.Andrey.Bec.Dao.UserDao;
-import org.Andrey.Bec.Model.User;
+import org.Andrey.bec.dao.UserDao;
+import org.Andrey.bec.entity.User;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
-import javax.persistence.PersistenceContext;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
+@Transactional
 public class UserServiceImpl implements UserService{
 
     @Autowired
@@ -37,5 +39,19 @@ public class UserServiceImpl implements UserService{
     @Override
     public List<User> findAll() {
         return userDao.findAll();
+    }
+
+    @Override
+    public List<User> fidByIdOrAll(Long id) {
+        List<User> users;
+
+        if(id != null){
+            users = new ArrayList<>();
+            users.add(userDao.findById(id));
+        } else {
+            users = userDao.findAll();
+        }
+
+        return users;
     }
 }

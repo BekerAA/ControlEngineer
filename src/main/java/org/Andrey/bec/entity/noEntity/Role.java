@@ -1,4 +1,4 @@
-package org.Andrey.Bec.Model.NoEntity;
+package org.Andrey.bec.entity.noEntity;
 
 public enum Role {
     ADMIN, USER, INTERN

@@ -1,4 +1,4 @@
-package org.Andrey.Bec.Config;
+package org.Andrey.bec.config;
 
 import org.springframework.lang.Nullable;
 import org.springframework.web.servlet.support.AbstractAnnotationConfigDispatcherServletInitializer;

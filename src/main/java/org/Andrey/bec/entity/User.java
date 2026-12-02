@@ -1,7 +1,7 @@
-package org.Andrey.Bec.Model;
+package org.Andrey.bec.entity;
 
 
-import org.Andrey.Bec.Model.NoEntity.Role;
+import org.Andrey.bec.entity.noEntity.Role;
 
 import javax.persistence.*;
 
