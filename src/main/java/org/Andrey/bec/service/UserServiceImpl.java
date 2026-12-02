@@ -10,7 +10,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-@Transactional(readOnly = true)
 public class UserServiceImpl implements UserService{
 
     @Autowired
@@ -35,16 +34,20 @@ public class UserServiceImpl implements UserService{
     }
 
     @Override
+    @Transactional(readOnly = true)
+
     public User findById(Long id) {
         return userDao.findById(id);
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> findAll() {
         return userDao.findAll();
     }
 
     @Override
+    @Transactional(readOnly = true)
     public List<User> fidByIdOrAll(Long id) {
         List<User> users;
 
